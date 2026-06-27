@@ -1,0 +1,13 @@
+# Dependency directories
+node_modules/
+
+# Local environment configuration
+.env
+
+# Logs and diagnostic files
+*.log
+.system_generated/
+
+# OS metadata
+.DS_Store
+Thumbs.db

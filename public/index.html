@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SparkCharge EV Bot Simulator</title>
+  <!-- Google Fonts & FontAwesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- LEFT SIDE: WHATSAPP MOBILE SIMULATOR -->
+    <main class="phone-section">
+      <div class="phone-wrapper">
+        <div class="phone-camera-notch"></div>
+        <div class="phone-inner">
+          
+          <!-- Bot Profile Header -->
+          <header class="chat-header">
+            <div class="bot-info">
+              <div class="bot-avatar">
+                <i class="fa-solid fa-car-on"></i>
+                <span class="online-indicator"></span>
+              </div>
+              <div class="bot-name-status">
+                <h3>SparkCharge Premium</h3>
+                <span class="subtext">Virtual Assistant • Online</span>
+              </div>
+            </div>
+            <div class="header-actions">
+              <button id="btn-reset" title="Restart Bot Session"><i class="fa-solid fa-rotate-right"></i> Reset</button>
+            </div>
+          </header>
+
+          <!-- Chat History Panel -->
+          <div class="chat-messages" id="chat-messages">
+            <!-- Messages will be dynamically rendered here -->
+          </div>
+
+          <!-- Quick Actions / Typing State Indicator -->
+          <div class="chat-typing-indicator" id="typing-indicator" style="display: none;">
+            <span></span><span></span><span></span>
+          </div>
+
+          <!-- Bottom Text Input bar -->
+          <footer class="chat-input-bar">
+            <button class="action-btn" id="btn-attach" title="Send Location Attachment">
+              <i class="fa-solid fa-paperclip"></i>
+            </button>
+            <input type="text" id="input-message" placeholder="Type a message..." autocomplete="off">
+            <button class="send-btn" id="btn-send" title="Send Message">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </footer>
+          
+        </div>
+      </div>
+    </main>
+
+    <!-- RIGHT SIDE: BOT STATE & CRM INSPECTOR -->
+    <aside class="inspector-section">
+      <div class="inspector-card state-inspector">
+        <div class="card-header">
+          <h2><i class="fa-solid fa-network-wired"></i> Live Session State</h2>
+          <span class="badge" id="lbl-current-state">STATE_WELCOME</span>
+        </div>
+        <div class="card-body">
+          <p class="description">Below is the current raw session JSON data stored in-memory on the Node.js server.</p>
+          <pre class="json-viewer"><code id="state-json-output">{ ... }</code></pre>
+        </div>
+      </div>
+
+      <div class="inspector-card crm-inspector">
+        <div class="card-header">
+          <h2><i class="fa-solid fa-database"></i> CRM Webhook Logs</h2>
+          <span class="count-badge" id="crm-lead-count">0</span>
+        </div>
+        <div class="card-body">
+          <p class="description">Leads captured by the chatbot are sent to the CRM endpoint (<code>/api/webhook/mock-crm</code>).</p>
+          <div class="lead-tickets-container" id="lead-tickets-container">
+            <div class="empty-leads-state">
+              <i class="fa-solid fa-inbox"></i>
+              <p>No bookings submitted yet. Complete the conversation flow to trigger a CRM ticket!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- ATTACHMENT MODAL (MOCK LOCATION PIN) -->
+  <div class="modal-overlay" id="location-modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-map-location-dot"></i> Send Simulated Location Pin</h3>
+        <button class="close-btn" id="btn-close-modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <p>Simulate sending a native WhatsApp GPS pin location. Select a preset or type coordinates.</p>
+        
+        <div class="preset-locations">
+          <button class="preset-btn" data-lat="19.0760" data-lng="72.8777" data-name="Mumbai, BKC Charge Hub">
+            📍 Mumbai (BKC)
+          </button>
+          <button class="preset-btn" data-lat="12.9716" data-lng="77.5946" data-name="Bengaluru, MG Road Station">
+            📍 Bengaluru (MG Road)
+          </button>
+          <button class="preset-btn" data-lat="28.7041" data-lng="77.1025" data-name="New Delhi, Connaught Place">
+            📍 New Delhi (CP)
+          </button>
+        </div>
+
+        <div class="custom-coordinates">
+          <div class="form-group">
+            <label>Latitude</label>
+            <input type="number" id="custom-lat" value="19.0760" step="0.0001">
+          </div>
+          <div class="form-group">
+            <label>Longitude</label>
+            <input type="number" id="custom-lng" value="72.8777" step="0.0001">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="btn-cancel-location">Cancel</button>
+        <button class="btn-primary" id="btn-submit-location">Send Location Pin</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
